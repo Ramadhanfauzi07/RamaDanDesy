@@ -273,63 +273,53 @@ footer {
   color: var(--primary-color);
   margin: 0.5rem 0;
 }
-/* Floating Music Button */
-.music-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--primary-color);
-  color: var(--white);
-  border: 2px solid var(--white);
-  font-size: 1.2rem;
-  cursor: pointer;
-  z-index: 999;
-  box-shadow: 0 4px 12px rgba(125, 107, 93, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease, background-color 0.3s ease;
-}
+/* ===== FOTO LATAR ===== */
+/* Ganti foto cukup dengan mengubah nama file di bagian ini */
+.cover          { --foto: url("foto1.jpg"); }
+.hero           { --foto: url("foto2.jpg"); }
+.quote          { --foto: url("foto3.jpg"); }
+.countdown-section { --foto: url("foto4.jpg"); }
+.events         { --foto: url("foto5.jpg"); }
+.map-section    { --foto: url("foto6.jpg"); }
+.rsvp           { --foto: url("foto2.jpg"); }
+footer          { --foto: url("foto5.jpg"); }
 
-/* Floating Music Button */
-.music-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--primary-color);
-  color: var(--white);
-  border: 2px solid var(--white);
-  font-size: 1.2rem;
-  cursor: pointer;
-  z-index: 999;
-  box-shadow: 0 4px 12px rgba(125, 107, 93, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+/* Halaman depan: foto penuh, tulisan di bawah agar wajah tidak tertutup */
+.cover {
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 600px;
+  height: 100dvh;
+  justify-content: flex-end;
+  padding: 1.5rem 1.5rem 2rem;
+  background:
+    linear-gradient(to bottom, transparent 45%, rgba(20,15,12,.7) 62%, rgba(20,15,12,.92)),
+    var(--foto) center / cover no-repeat,
+    var(--bg-color);
 }
+.cover .eyebrow, .cover-date, .cover-place { color: #f1e9e1; }
+.cover-names { color: #fff; margin: .25rem 0 .5rem; line-height: 1.3; }
+.cover-names span { display: block; }
+.cover-names em { color: #e3c6a6; margin: 0; line-height: 1.2; }
+.cover-place { margin-bottom: 1.25rem; }
 
-.music-btn[hidden] {
-  display: none;
+/* Bagian isi: foto di atas, tulisan di bawahnya */
+.invitation { padding: 0; container-type: inline-size; }
+
+.invitation > section,
+.invitation > footer {
+  --mulai: 70cqw; /* jarak tulisan dari atas; perbesar jika foto ingin lebih terlihat */
+  padding: var(--mulai) 1.5rem 3rem;
+  border-bottom: none;
+  background:
+    linear-gradient(to bottom,
+      transparent calc(var(--mulai) - 14cqw),
+      rgba(252,251,250,.9) var(--mulai),
+      var(--bg-color) 125cqw),
+    var(--foto) center top -20cqw / 100% auto no-repeat,
+    var(--bg-color);
 }
-
-.music-btn:hover {
-  background-color: var(--accent-color);
-}
-
-.music-btn.playing {
-  animation: spinMusic 4s linear infinite;
-}
-
-@keyframes spinMusic {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
+.invitation > .quote { --mulai: 82cqw; }
+.invitation > footer { --mulai: 75cqw; }
+.quote, .parents, .invitation .eyebrow, footer { color: #55504b; }
+.rsvp p:not(.eyebrow) { margin-bottom: 1.25rem; }
